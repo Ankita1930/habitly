@@ -30,7 +30,6 @@
                 <h2>Small steps, <span>big changes.</span></h2>
                 <p class="subtitle">Make today count. One habit at a time.</p>
             </div>
-
             <div class="welcome-emoji">✨</div>
         </section>
 
@@ -43,7 +42,7 @@
             </div>
         </section>
 
-        <!-- Statistics -->
+        <!-- Existing Statistics -->
         <section class="stats">
 
             <article class="stat-card">
@@ -51,10 +50,8 @@
                     <span>Done today</span>
                     <div class="stat-icon teal">✓</div>
                 </div>
-
                 <h3 id="doneCount">0 <span>/ 0</span></h3>
                 <p class="stat-note">Keep going! You're doing great.</p>
-
                 <div class="progress">
                     <div class="progress-fill" id="progressFill"></div>
                 </div>
@@ -65,7 +62,6 @@
                     <span>Total habits</span>
                     <div class="stat-icon orange">🎯</div>
                 </div>
-
                 <h3 id="totalCount">0</h3>
                 <p class="stat-note">Every small habit matters.</p>
                 <div class="streak-highlight">🌱 Build your routine</div>
@@ -76,14 +72,50 @@
                     <span>Remaining today</span>
                     <div class="stat-icon purple">📈</div>
                 </div>
-
                 <h3 id="remainingCount">0</h3>
                 <p class="stat-note">One step closer to your goals.</p>
-
                 <div class="progress">
                     <div class="progress-fill purple-fill" id="remainingFill"></div>
                 </div>
             </article>
+
+        </section>
+
+        <!-- Week 3 Live Summary -->
+        <section class="weekly-summary">
+
+            <article class="summary-card">
+                <div class="summary-icon">🔥</div>
+                <div>
+                    <p>Best current streak</p>
+                    <h3 id="bestStreak">0 days</h3>
+                    <span>Across all habits</span>
+                </div>
+            </article>
+
+            <article class="summary-card">
+                <div class="summary-icon">📊</div>
+                <div>
+                    <p>This week's completion</p>
+                    <h3 id="weeklyRate">0%</h3>
+                    <span>Based on the last 7 days</span>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Weekly Chart -->
+        <section class="chart-section">
+
+            <div class="chart-heading">
+                <div>
+                    <h2>Weekly progress</h2>
+                    <p>Your habit completion over the last 7 days.</p>
+                </div>
+                <span class="chart-label">LAST 7 DAYS</span>
+            </div>
+
+            <div class="weekly-chart" id="weeklyChart"></div>
 
         </section>
 
@@ -95,7 +127,6 @@
                     <h2>My daily habits</h2>
                     <p>Show up for yourself today.</p>
                 </div>
-
                 <span class="habit-count" id="habitCount">0 HABITS</span>
             </div>
 
@@ -105,7 +136,6 @@
                 <h3>✨ Create a new habit</h3>
 
                 <form id="habitForm">
-
                     <input
                         type="text"
                         id="habitInput"
@@ -116,7 +146,6 @@
                     <button type="submit" class="add-btn">
                         + Add Habit
                     </button>
-
                 </form>
 
                 <div class="emoji-picker">
@@ -136,7 +165,26 @@
 
             </div>
 
-            <!-- JavaScript will create habit cards here -->
+            <!-- Week 3 Filters -->
+            <div class="filter-section">
+                <h3>Filter habits</h3>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" data-filter="done">
+                        ✓ Done Today
+                    </button>
+
+                    <button class="filter-btn" data-filter="pending">
+                        Pending
+                    </button>
+                </div>
+            </div>
+
+            <!-- Habit Cards -->
             <div class="habit-grid" id="habitGrid"></div>
 
         </section>
