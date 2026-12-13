@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1F3A">
     <title>Habitly - Daily Habits</title>
 
     <link rel="stylesheet" href="style.css">
@@ -16,9 +18,21 @@
             <h1>habitly<span>.</span></h1>
         </div>
 
-        <div class="date">
-            <span class="date-icon">📅</span>
-            <span id="currentDate"></span>
+        <div class="header-actions">
+            <div class="date">
+                <span class="date-icon">📅</span>
+                <span id="currentDate"></span>
+            </div>
+
+            <button
+                type="button"
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+            >
+                🌙 <span>Dark Mode</span>
+            </button>
         </div>
     </header>
 
@@ -33,7 +47,6 @@
             <div class="welcome-emoji">✨</div>
         </section>
 
-        <!-- Daily Quote -->
         <section class="motivation">
             <div class="quote-icon">✦</div>
             <div>
@@ -42,7 +55,6 @@
             </div>
         </section>
 
-        <!-- Existing Statistics -->
         <section class="stats">
 
             <article class="stat-card">
@@ -81,7 +93,6 @@
 
         </section>
 
-        <!-- Week 3 Live Summary -->
         <section class="weekly-summary">
 
             <article class="summary-card">
@@ -104,7 +115,6 @@
 
         </section>
 
-        <!-- Weekly Chart -->
         <section class="chart-section">
 
             <div class="chart-heading">
@@ -115,11 +125,14 @@
                 <span class="chart-label">LAST 7 DAYS</span>
             </div>
 
-            <div class="weekly-chart" id="weeklyChart"></div>
+            <div
+                class="weekly-chart"
+                id="weeklyChart"
+                aria-label="Weekly habit completion chart"
+            ></div>
 
         </section>
 
-        <!-- Habits -->
         <section class="habits-section">
 
             <div class="section-heading">
@@ -130,17 +143,18 @@
                 <span class="habit-count" id="habitCount">0 HABITS</span>
             </div>
 
-            <!-- Add Habit -->
             <div class="add-habit-box">
 
                 <h3>✨ Create a new habit</h3>
 
                 <form id="habitForm">
+                    <label class="sr-only" for="habitInput">Enter a new habit</label>
                     <input
                         type="text"
                         id="habitInput"
                         placeholder="Enter your new habit..."
                         maxlength="50"
+                        autocomplete="off"
                     >
 
                     <button type="submit" class="add-btn">
@@ -151,41 +165,31 @@
                 <div class="emoji-picker">
                     <span>Choose emoji:</span>
 
-                    <button type="button" class="emoji-btn selected" data-emoji="🌱">🌱</button>
-                    <button type="button" class="emoji-btn" data-emoji="💧">💧</button>
-                    <button type="button" class="emoji-btn" data-emoji="📚">📚</button>
-                    <button type="button" class="emoji-btn" data-emoji="🏃">🏃</button>
-                    <button type="button" class="emoji-btn" data-emoji="💻">💻</button>
-                    <button type="button" class="emoji-btn" data-emoji="🧘">🧘</button>
-                    <button type="button" class="emoji-btn" data-emoji="🎯">🎯</button>
-                    <button type="button" class="emoji-btn" data-emoji="🌙">🌙</button>
+                    <button type="button" class="emoji-btn selected" data-emoji="🌱" aria-label="Select plant emoji" aria-pressed="true">🌱</button>
+                    <button type="button" class="emoji-btn" data-emoji="💧" aria-label="Select water emoji" aria-pressed="false">💧</button>
+                    <button type="button" class="emoji-btn" data-emoji="📚" aria-label="Select books emoji" aria-pressed="false">📚</button>
+                    <button type="button" class="emoji-btn" data-emoji="🏃" aria-label="Select running emoji" aria-pressed="false">🏃</button>
+                    <button type="button" class="emoji-btn" data-emoji="💻" aria-label="Select computer emoji" aria-pressed="false">💻</button>
+                    <button type="button" class="emoji-btn" data-emoji="🧘" aria-label="Select meditation emoji" aria-pressed="false">🧘</button>
+                    <button type="button" class="emoji-btn" data-emoji="🎯" aria-label="Select target emoji" aria-pressed="false">🎯</button>
+                    <button type="button" class="emoji-btn" data-emoji="🌙" aria-label="Select moon emoji" aria-pressed="false">🌙</button>
                 </div>
 
-                <p id="formMessage" class="form-message"></p>
+                <p id="formMessage" class="form-message" aria-live="polite"></p>
 
             </div>
 
-            <!-- Week 3 Filters -->
             <div class="filter-section">
                 <h3>Filter habits</h3>
 
                 <div class="filter-buttons">
-                    <button class="filter-btn active" data-filter="all">
-                        All
-                    </button>
-
-                    <button class="filter-btn" data-filter="done">
-                        ✓ Done Today
-                    </button>
-
-                    <button class="filter-btn" data-filter="pending">
-                        Pending
-                    </button>
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">✓ Done Today</button>
+                    <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
                 </div>
             </div>
 
-            <!-- Habit Cards -->
-            <div class="habit-grid" id="habitGrid"></div>
+            <div class="habit-grid" id="habitGrid" aria-live="polite"></div>
 
         </section>
 
@@ -193,7 +197,7 @@
 
     <footer>
         <p>Built with 💚 by the <strong>CodGen Frontend Internship</strong></p>
-        <a href="https://codgen.in" target="_blank">codgen.in</a>
+        <a href="https://codgen.in" target="_blank" rel="noopener noreferrer">codgen.in</a>
     </footer>
 
     <script src="script.js"></script>
