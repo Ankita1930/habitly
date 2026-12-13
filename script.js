@@ -1,3 +1,8 @@
+
+// =================================
+// HABITLY - WEEK 4 FINAL JAVASCRIPT
+// =================================
+
 // Default habits
 const defaultHabits = [
     { id: 1, name: "Drink water", emoji: "💧", completedDates: [] },
@@ -14,12 +19,66 @@ const habitForm = document.getElementById("habitForm");
 const habitInput = document.getElementById("habitInput");
 const formMessage = document.getElementById("formMessage");
 const weeklyChart = document.getElementById("weeklyChart");
+const themeToggle = document.getElementById("themeToggle");
 
 // Selected values
 let selectedEmoji = "🌱";
 let selectedFilter = "all";
 
-// Get date in YYYY-MM-DD format
+// =================================
+// WEEK 4 - DARK MODE
+// =================================
+
+function loadTheme() {
+    try {
+        const savedTheme = localStorage.getItem("habitlyTheme");
+        return savedTheme === "dark" ? "dark" : "light";
+    } catch (error) {
+        return "light";
+    }
+}
+
+function applyTheme(theme) {
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark-mode", isDark);
+
+    themeToggle.innerHTML = isDark
+        ? "☀️ <span>Light Mode</span>"
+        : "🌙 <span>Dark Mode</span>";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+
+    document.querySelector('meta[name="theme-color"]')
+        .setAttribute("content", isDark ? "#0B1220" : "#0B1F3A");
+}
+
+let currentTheme = loadTheme();
+
+applyTheme(currentTheme);
+
+themeToggle.addEventListener("click", function() {
+
+    currentTheme = currentTheme === "light" ? "dark" : "light";
+
+    applyTheme(currentTheme);
+
+    try {
+        localStorage.setItem("habitlyTheme", currentTheme);
+    } catch (error) {
+        console.log("Unable to save theme preference.");
+    }
+});
+
+// =================================
+// DATE FUNCTIONS
+// =================================
+
 function getDateString(daysAgo) {
     const date = new Date();
 
@@ -32,12 +91,14 @@ function getDateString(daysAgo) {
     return `${year}-${month}-${day}`;
 }
 
-// Today's date
 function getToday() {
     return getDateString(0);
 }
 
-// Load habits
+// =================================
+// LOAD AND SAVE HABITS
+// =================================
+
 function loadHabits() {
     try {
         const savedHabits = localStorage.getItem("habitlyHabits");
@@ -70,10 +131,8 @@ function loadHabits() {
     }
 }
 
-// Habit array
 let habits = loadHabits();
 
-// Save habits
 function saveHabits() {
     try {
         localStorage.setItem("habitlyHabits", JSON.stringify(habits));
@@ -83,13 +142,19 @@ function saveHabits() {
     }
 }
 
-// Show messages
+// =================================
+// SHOW MESSAGES
+// =================================
+
 function showMessage(message, type) {
     formMessage.textContent = message;
     formMessage.className = "form-message " + type;
 }
 
-// Escape HTML
+// =================================
+// ESCAPE HTML
+// =================================
+
 function escapeHTML(value) {
     return value.replace(/[&<>"']/g, character => {
         const entities = {
@@ -105,7 +170,7 @@ function escapeHTML(value) {
 }
 
 // =================================
-// WEEK 3 - STREAK CALCULATION
+// STREAK CALCULATION
 // =================================
 
 function calculateStreak(completedDates) {
@@ -115,12 +180,10 @@ function calculateStreak(completedDates) {
     let currentStreak = 0;
     let daysAgo = 0;
 
-    // If today is not completed, start checking from yesterday
     if (!completed.has(getDateString(0))) {
         daysAgo = 1;
     }
 
-    // Count consecutive completed days
     while (completed.has(getDateString(daysAgo))) {
         currentStreak++;
         daysAgo++;
@@ -133,14 +196,14 @@ function calculateStreak(completedDates) {
 // CREATE HABIT CARD
 // =================================
 
-function createHabitCard(habit) {
+function createHabitCard(habit, animateCompletion = false) {
 
     const isCompleted = habit.completedDates.includes(getToday());
 
     const streak = calculateStreak(habit.completedDates);
 
     return `
-        <article class="habit-card">
+        <article class="habit-card ${animateCompletion && isCompleted ? "completion-pop" : ""}">
 
             <div class="habit-emoji">
                 ${escapeHTML(habit.emoji)}
@@ -161,6 +224,7 @@ function createHabitCard(habit) {
                     class="complete-btn ${isCompleted ? "completed" : ""}"
                     data-action="complete"
                     data-id="${habit.id}"
+                    aria-pressed="${isCompleted}"
                 >
                     ${isCompleted ? "✓ Completed" : "✓ Complete"}
                 </button>
@@ -206,7 +270,7 @@ function getFilteredHabits() {
 // RENDER HABITS
 // =================================
 
-function renderHabits() {
+function renderHabits(animateCompletion = false) {
 
     const filteredHabits = getFilteredHabits();
 
@@ -229,7 +293,7 @@ function renderHabits() {
     } else {
 
         habitGrid.innerHTML = filteredHabits
-            .map(createHabitCard)
+            .map(habit => createHabitCard(habit, animateCompletion))
             .join("");
     }
 
@@ -250,6 +314,7 @@ function addHabit(event) {
 
     if (name === "") {
         showMessage("Please enter a habit name!", "error");
+        habitInput.focus();
         return;
     }
 
@@ -303,7 +368,7 @@ function toggleHabit(id) {
     }
 
     saveHabits();
-    renderHabits();
+    renderHabits(true);
 }
 
 // =================================
@@ -329,7 +394,10 @@ function deleteHabit(id) {
     }
 }
 
-// Handle habit buttons
+// =================================
+// HABIT BUTTON EVENTS
+// =================================
+
 habitGrid.addEventListener("click", function(event) {
 
     const button = event.target.closest("button[data-action]");
@@ -383,12 +451,11 @@ function updateStats() {
 }
 
 // =================================
-// WEEK 3 - LIVE SUMMARY
+// WEEKLY SUMMARY
 // =================================
 
 function updateWeeklySummary() {
 
-    // Find highest current streak
     const streaks = habits.map(habit =>
         calculateStreak(habit.completedDates)
     );
@@ -400,7 +467,6 @@ function updateWeeklySummary() {
     document.getElementById("bestStreak").textContent =
         `${bestStreak} ${bestStreak === 1 ? "day" : "days"}`;
 
-    // Calculate weekly completion percentage
     if (habits.length === 0) {
         document.getElementById("weeklyRate").textContent = "0%";
         return;
@@ -430,7 +496,7 @@ function updateWeeklySummary() {
 }
 
 // =================================
-// WEEK 3 - WEEKLY CHART
+// WEEK 4 - ANIMATED WEEKLY CHART
 // =================================
 
 function renderWeeklyChart() {
@@ -475,21 +541,25 @@ function renderWeeklyChart() {
                 class="chart-bar-track"
                 title="${dayName}: ${percentage}% completed"
             >
-                <div
-                    class="chart-bar-fill"
-                    style="height: ${percentage}%"
-                ></div>
+                <div class="chart-bar-fill"></div>
             </div>
 
             <span class="chart-day-label">${dayName}</span>
         `;
 
         weeklyChart.appendChild(chartDay);
+
+        // Animate the chart bar
+        const bar = chartDay.querySelector(".chart-bar-fill");
+
+        requestAnimationFrame(() => {
+            bar.style.height = percentage + "%";
+        });
     }
 }
 
 // =================================
-// WEEK 3 - FILTER BUTTONS
+// FILTER BUTTONS
 // =================================
 
 document.querySelectorAll(".filter-btn").forEach(button => {
@@ -498,9 +568,11 @@ document.querySelectorAll(".filter-btn").forEach(button => {
 
         document.querySelectorAll(".filter-btn").forEach(btn => {
             btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
         });
 
         this.classList.add("active");
+        this.setAttribute("aria-pressed", "true");
 
         selectedFilter = this.dataset.filter;
 
@@ -518,15 +590,20 @@ document.querySelectorAll(".emoji-btn").forEach(button => {
 
         document.querySelectorAll(".emoji-btn").forEach(btn => {
             btn.classList.remove("selected");
+            btn.setAttribute("aria-pressed", "false");
         });
 
         this.classList.add("selected");
+        this.setAttribute("aria-pressed", "true");
 
         selectedEmoji = this.dataset.emoji;
     });
 });
 
-// Form submission
+// =================================
+// FORM SUBMISSION
+// =================================
+
 habitForm.addEventListener("submit", addHabit);
 
 // =================================
