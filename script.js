@@ -1,9 +1,9 @@
 
-// =================================
+ // =================================
 // HABITLY - WEEK 4 FINAL JAVASCRIPT
 // =================================
 
-// Default habits
+// DEFAULT HABITS
 const defaultHabits = [
     { id: 1, name: "Drink water", emoji: "💧", completedDates: [] },
     { id: 2, name: "Read a book", emoji: "📚", completedDates: [] },
@@ -13,7 +13,7 @@ const defaultHabits = [
     { id: 6, name: "Sleep on time", emoji: "🌙", completedDates: [] }
 ];
 
-// HTML elements
+// HTML ELEMENTS
 const habitGrid = document.getElementById("habitGrid");
 const habitForm = document.getElementById("habitForm");
 const habitInput = document.getElementById("habitInput");
@@ -21,24 +21,33 @@ const formMessage = document.getElementById("formMessage");
 const weeklyChart = document.getElementById("weeklyChart");
 const themeToggle = document.getElementById("themeToggle");
 
-// Selected values
+// SELECTED VALUES
 let selectedEmoji = "🌱";
 let selectedFilter = "all";
 
 // =================================
-// WEEK 4 - DARK MODE
+// DARK MODE
 // =================================
 
 function loadTheme() {
     try {
         const savedTheme = localStorage.getItem("habitlyTheme");
-        return savedTheme === "dark" ? "dark" : "light";
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+            return savedTheme;
+        }
+
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+
     } catch (error) {
         return "light";
     }
 }
 
 function applyTheme(theme) {
+
     const isDark = theme === "dark";
 
     document.body.classList.toggle("dark-mode", isDark);
@@ -62,7 +71,7 @@ let currentTheme = loadTheme();
 
 applyTheme(currentTheme);
 
-themeToggle.addEventListener("click", function() {
+themeToggle.addEventListener("click", function () {
 
     currentTheme = currentTheme === "light" ? "dark" : "light";
 
@@ -270,7 +279,7 @@ function getFilteredHabits() {
 // RENDER HABITS
 // =================================
 
-function renderHabits(animateCompletion = false) {
+function renderHabits(animatedHabitId = null) {
 
     const filteredHabits = getFilteredHabits();
 
@@ -293,7 +302,7 @@ function renderHabits(animateCompletion = false) {
     } else {
 
         habitGrid.innerHTML = filteredHabits
-            .map(habit => createHabitCard(habit, animateCompletion))
+            .map(habit => createHabitCard(habit, habit.id === animatedHabitId))
             .join("");
     }
 
@@ -368,7 +377,7 @@ function toggleHabit(id) {
     }
 
     saveHabits();
-    renderHabits(true);
+    renderHabits(id);
 }
 
 // =================================
@@ -496,12 +505,16 @@ function updateWeeklySummary() {
 }
 
 // =================================
-// WEEK 4 - ANIMATED WEEKLY CHART
+// ANIMATED WEEKLY CHART
 // =================================
 
 function renderWeeklyChart() {
 
     weeklyChart.innerHTML = "";
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     for (let i = 6; i >= 0; i--) {
 
@@ -537,10 +550,8 @@ function renderWeeklyChart() {
         chartDay.innerHTML = `
             <span class="chart-percentage">${percentage}%</span>
 
-            <div
-                class="chart-bar-track"
-                title="${dayName}: ${percentage}% completed"
-            >
+            <div class="chart-bar-track"
+                 title="${dayName}: ${percentage}% completed">
                 <div class="chart-bar-fill"></div>
             </div>
 
@@ -549,12 +560,17 @@ function renderWeeklyChart() {
 
         weeklyChart.appendChild(chartDay);
 
-        // Animate the chart bar
         const bar = chartDay.querySelector(".chart-bar-fill");
 
-        requestAnimationFrame(() => {
+        if (reduceMotion) {
             bar.style.height = percentage + "%";
-        });
+        } else {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    bar.style.height = percentage + "%";
+                });
+            });
+        }
     }
 }
 
