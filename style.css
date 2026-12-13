@@ -1044,3 +1044,39 @@ body.dark-mode .quote-card {
   color: #F8FAFC;
   border-color: #263750;
 }
+/* =================================
+   WEEK 4 - SMOOTH THEME TRANSITION
+================================= */
+
+body,
+.header,
+.logo-icon,
+.welcome,
+.welcome-emoji,
+.motivation,
+.stat-card,
+.summary-card,
+.chart-section,
+.add-habit-box,
+.habit-card,
+.empty-state,
+footer,
+#habitInput,
+.theme-toggle,
+.emoji-btn,
+.filter-btn,
+.complete-btn,
+.delete-btn,
+.streak-highlight,
+.stat-icon,
+.summary-icon,
+.habit-emoji,
+.habit-streak,
+.progress,
+.chart-bar-track {
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
