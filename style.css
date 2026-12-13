@@ -1,5 +1,6 @@
+
 /* ==========================================
-   HABITLY - COMPLETE WEEK 2 + WEEK 3 CSS
+   HABITLY - WEEK 4 FINAL CSS
 ========================================== */
 
 :root {
@@ -11,7 +12,27 @@
     --muted: #64748B;
     --border: #E8EDF3;
     --shadow: 0 5px 20px rgba(11, 31, 58, 0.05);
+    --card: #FFFFFF;
+    --soft-bg: #E5FAF6;
+    --quote-bg: #EAF9F5;
+    --chart-track: #EDF2F7;
+    --input-bg: #FFFFFF;
     --radius: 16px;
+}
+
+body.dark-mode {
+    --navy: #E2E8F0;
+    --background: #0B1220;
+    --white: #14213A;
+    --card: #14213A;
+    --text: #E2E8F0;
+    --muted: #A5B4C8;
+    --border: #263750;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    --soft-bg: #183B43;
+    --quote-bg: #142F39;
+    --chart-track: #263750;
+    --input-bg: #0F1B2D;
 }
 
 * {
@@ -20,21 +41,53 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background: var(--background);
     color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-width: 320px;
+}
+
+button, input {
+    font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+/* ACCESSIBILITY */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* HEADER */
 
 .header {
-    background: var(--navy);
+    background: #0B1F3A;
     color: white;
     padding: 20px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
 }
 
 .logo {
@@ -60,9 +113,35 @@ body {
     color: var(--teal);
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
 .date {
     color: #DCE5F1;
     font-size: 14px;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 10px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(255,255,255,0.22);
+    transform: translateY(-2px);
 }
 
 /* MAIN */
@@ -80,6 +159,7 @@ body {
     align-items: center;
     justify-content: space-between;
     margin-bottom: 32px;
+    gap: 15px;
 }
 
 .eyebrow {
@@ -108,7 +188,7 @@ body {
 
 .welcome-emoji {
     font-size: 50px;
-    background: #E6FAF6;
+    background: var(--soft-bg);
     padding: 18px;
     border-radius: 25px;
 }
@@ -120,10 +200,10 @@ body {
     align-items: center;
     gap: 18px;
     margin-bottom: 35px;
-    background: #EAF9F5;
+    background: var(--quote-bg);
     padding: 24px;
     border-radius: var(--radius);
-    border: 1px solid #D5F0E8;
+    border: 1px solid var(--border);
 }
 
 .quote-icon {
@@ -142,7 +222,7 @@ body {
     font-size: 13px;
 }
 
-/* DAILY STATISTICS */
+/* STATISTICS */
 
 .stats {
     display: grid;
@@ -152,17 +232,18 @@ body {
 }
 
 .stat-card {
-    background: var(--white);
+    background: var(--card);
     padding: 24px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
-    transition: 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                background-color 0.3s ease;
 }
 
 .stat-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 28px rgba(11, 31, 58, 0.09);
+    box-shadow: 0 10px 28px rgba(11,31,58,0.09);
 }
 
 .stat-top {
@@ -218,7 +299,7 @@ body {
 .progress {
     width: 100%;
     height: 6px;
-    background: #E9F0F5;
+    background: var(--chart-track);
     border-radius: 10px;
     overflow: hidden;
 }
@@ -228,7 +309,7 @@ body {
     width: 0%;
     background: var(--teal);
     border-radius: 10px;
-    transition: width 0.4s;
+    transition: width 0.5s ease;
 }
 
 .purple-fill {
@@ -245,7 +326,7 @@ body {
     display: inline-block;
 }
 
-/* WEEK 3 - STREAK SUMMARY */
+/* WEEKLY SUMMARY */
 
 .weekly-summary {
     display: grid;
@@ -258,17 +339,16 @@ body {
     display: flex;
     align-items: center;
     gap: 18px;
-    background: white;
+    background: var(--card);
     padding: 23px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    transition: 0.3s;
+    transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
 .summary-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 28px rgba(11, 31, 58, 0.09);
 }
 
 .summary-icon {
@@ -277,7 +357,7 @@ body {
     display: grid;
     place-items: center;
     font-size: 25px;
-    background: #E5FAF6;
+    background: var(--soft-bg);
     border-radius: 14px;
     flex-shrink: 0;
 }
@@ -299,10 +379,10 @@ body {
     color: var(--muted);
 }
 
-/* WEEK 3 - WEEKLY CHART */
+/* WEEKLY CHART */
 
 .chart-section {
-    background: white;
+    background: var(--card);
     padding: 25px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -330,8 +410,8 @@ body {
 }
 
 .chart-label {
-    background: #E5FAF6;
-    color: #0D9488;
+    background: var(--soft-bg);
+    color: var(--teal);
     padding: 8px 12px;
     border-radius: 20px;
     font-size: 10px;
@@ -364,7 +444,7 @@ body {
     width: 100%;
     max-width: 42px;
     height: 115px;
-    background: #EDF2F7;
+    background: var(--chart-track);
     border-radius: 9px;
     display: flex;
     align-items: flex-end;
@@ -373,13 +453,14 @@ body {
 
 .chart-bar-fill {
     width: 100%;
+    height: 0;
     background: var(--teal);
     border-radius: 8px;
-    transition: height 0.4s ease;
+    transition: height 0.8s cubic-bezier(.2,.8,.2,1);
 }
 
 .chart-day.today .chart-bar-fill {
-    background: var(--navy);
+    background: var(--teal);
 }
 
 .chart-day-label {
@@ -392,13 +473,14 @@ body {
     color: var(--teal);
 }
 
-/* HABIT SECTION HEADING */
+/* HABIT SECTION */
 
 .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 22px;
+    gap: 12px;
 }
 
 .section-heading h2 {
@@ -414,18 +496,19 @@ body {
 
 .habit-count {
     color: var(--teal);
-    background: #E7F9F5;
+    background: var(--soft-bg);
     font-size: 11px;
     font-weight: 700;
     padding: 8px 12px;
     border-radius: 20px;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 /* ADD HABIT */
 
 .add-habit-box {
-    background: white;
+    background: var(--card);
     padding: 24px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
@@ -452,12 +535,18 @@ body {
     border-radius: 10px;
     font-family: inherit;
     font-size: 14px;
-    outline: none;
+    color: var(--text);
+    background: var(--input-bg);
+}
+
+#habitInput::placeholder {
+    color: var(--muted);
 }
 
 #habitInput:focus {
     border-color: var(--teal);
-    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12);
+    box-shadow: 0 0 0 3px rgba(20,184,166,0.12);
+    outline: none;
 }
 
 .add-btn {
@@ -468,13 +557,13 @@ body {
     border-radius: 10px;
     font-size: 13px;
     font-weight: 600;
-    font-family: inherit;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .add-btn:hover {
     background: #0D9488;
+    transform: translateY(-2px);
 }
 
 .emoji-picker {
@@ -492,7 +581,8 @@ body {
 
 .emoji-btn {
     border: 1px solid var(--border);
-    background: white;
+    background: var(--card);
+    color: var(--text);
     border-radius: 8px;
     width: 35px;
     height: 35px;
@@ -503,7 +593,7 @@ body {
 
 .emoji-btn:hover,
 .emoji-btn.selected {
-    background: #E5FAF6;
+    background: var(--soft-bg);
     border-color: var(--teal);
 }
 
@@ -521,7 +611,7 @@ body {
     color: #0D9488;
 }
 
-/* WEEK 3 - FILTERS */
+/* FILTERS */
 
 .filter-section {
     margin-bottom: 22px;
@@ -541,11 +631,10 @@ body {
 
 .filter-btn {
     padding: 10px 18px;
-    background: white;
+    background: var(--card);
     color: var(--muted);
     border: 1px solid var(--border);
     border-radius: 9px;
-    font-family: inherit;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -554,7 +643,7 @@ body {
 
 .filter-btn:hover {
     border-color: var(--teal);
-    color: #0D9488;
+    color: var(--teal);
 }
 
 .filter-btn.active {
@@ -572,17 +661,23 @@ body {
 }
 
 .habit-card {
-    background: var(--white);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 24px;
     box-shadow: var(--shadow);
-    transition: 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                background-color 0.3s ease;
+    animation: cardFadeIn 0.45s ease both;
 }
 
 .habit-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(11, 31, 58, 0.09);
+    box-shadow: 0 12px 28px rgba(11,31,58,0.09);
+}
+
+.habit-card.completion-pop {
+    animation: completionPop 0.35s ease;
 }
 
 .habit-emoji {
@@ -593,7 +688,7 @@ body {
     place-items: center;
     font-size: 25px;
     margin-bottom: 18px;
-    background: #E5FAF6;
+    background: var(--soft-bg);
 }
 
 .habit-info h3 {
@@ -612,10 +707,10 @@ body {
 
 .habit-streak {
     font-size: 12px;
-    color: #0D9488;
+    color: var(--teal);
     font-weight: 600;
     margin-bottom: 16px;
-    background: #EAF9F5;
+    background: var(--quote-bg);
     padding: 9px 12px;
     border-radius: 8px;
     display: inline-block;
@@ -635,7 +730,6 @@ body {
     border-radius: 10px;
     font-size: 13px;
     font-weight: 600;
-    font-family: inherit;
     cursor: pointer;
     transition: 0.3s;
 }
@@ -645,9 +739,9 @@ body {
 }
 
 .complete-btn.completed {
-    background: #E5FAF6;
-    color: #0D9488;
-    border: 1px solid #B7EDE2;
+    background: var(--soft-bg);
+    color: var(--teal);
+    border: 1px solid var(--teal);
 }
 
 .delete-btn {
@@ -670,9 +764,9 @@ body {
 .empty-state {
     grid-column: 1 / -1;
     text-align: center;
-    background: white;
+    background: var(--card);
     padding: 45px 20px;
-    border: 1px dashed #CBD5E1;
+    border: 1px dashed var(--border);
     border-radius: var(--radius);
 }
 
@@ -709,10 +803,28 @@ footer a {
     font-weight: 600;
 }
 
+/* ANIMATIONS */
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes completionPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.025); }
+    100% { transform: scale(1); }
+}
+
 /* TABLET */
 
 @media (max-width: 900px) {
-
     .stats {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -729,17 +841,29 @@ footer a {
 /* MOBILE */
 
 @media (max-width: 600px) {
-
     .header {
-        padding: 18px 20px;
+        padding: 16px 18px;
+        flex-wrap: wrap;
     }
 
     .logo h1 {
         font-size: 22px;
     }
 
+    .header-actions {
+        gap: 9px;
+    }
+
     .date {
         font-size: 11px;
+    }
+
+    .theme-toggle {
+        padding: 9px;
+    }
+
+    .theme-toggle span {
+        display: none;
     }
 
     .container {
@@ -799,10 +923,7 @@ footer a {
         max-width: 30px;
     }
 
-    .chart-day-label {
-        font-size: 10px;
-    }
-
+    .chart-day-label,
     .chart-percentage {
         font-size: 10px;
     }
@@ -843,5 +964,59 @@ footer a {
     .filter-btn {
         padding: 9px 12px;
         font-size: 11px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .container {
+        padding: 25px 12px;
+    }
+
+    .header {
+        padding: 14px 12px;
+    }
+
+    .date {
+        font-size: 10px;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    .welcome-emoji {
+        font-size: 25px;
+        padding: 10px;
+    }
+
+    .chart-section {
+        padding: 16px 9px;
+    }
+
+    .weekly-chart {
+        gap: 4px;
+    }
+
+    .chart-bar-track {
+        max-width: 26px;
+    }
+
+    .habit-card {
+        padding: 18px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
